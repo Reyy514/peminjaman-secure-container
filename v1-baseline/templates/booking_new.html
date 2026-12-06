@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block title %}Ajukan peminjaman · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Ajukan peminjaman','Isi jadwal dan keperluan. Admin akan meninjau pengajuanmu.','calendar-plus') }}
+<div class="grid gap-6 lg:grid-cols-[1fr_19rem]">
+<form method="post" data-load class="rise space-y-5 rounded-3xl border border-line bg-white p-6 sm:p-8" style="--i:1">
+<label class="block"><span class="mb-1 block font-semibold">Ruangan atau alat</span>
+<select name="resource_id" id="res" class="w-full rounded-xl border border-line bg-white px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15">
+{% for r in rows %}<option value="{{ r.id }}" {{ 'selected' if request.args.get('resource') == r.id|string }}>{{ r.name }} ({{ r.type }})</option>{% endfor %}</select></label>
+<div class="grid gap-4 sm:grid-cols-2">
+<label class="block"><span class="mb-1 block font-semibold">Mulai</span><input type="datetime-local" name="start_time" required class="w-full rounded-xl border border-line px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></label>
+<label class="block"><span class="mb-1 block font-semibold">Selesai</span><input type="datetime-local" name="end_time" required class="w-full rounded-xl border border-line px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></label></div>
+<div class="flex flex-wrap items-center gap-2"><span class="text-sm text-mute">Durasi cepat:</span>
+{% for m, l in [(60,'1 jam'),(120,'2 jam'),(180,'3 jam'),(240,'4 jam')] %}<button type="button" data-dur="{{ m }}" class="rounded-full border border-line px-3 py-1 text-sm font-semibold transition hover:border-ultra hover:bg-ultra-50 active:scale-95">{{ l }}</button>{% endfor %}</div>
+<label class="block"><span class="mb-1 flex justify-between font-semibold">Keperluan<span id="cnt" class="text-sm font-normal text-mute">0/200</span></span>
+<textarea name="purpose" rows="3" maxlength="200" required placeholder="Contoh: rapat panitia dies natalis" class="w-full rounded-xl border border-line px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></textarea></label>
+<button type="submit" class="group inline-flex items-center gap-2 rounded-xl bg-ultra px-6 py-3.5 font-bold text-white shadow-[0_4px_0_#1B2FA8] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none disabled:cursor-wait">
+<i data-lucide="send" class="size-5 transition group-hover:translate-x-1"></i><span data-label>Kirim pengajuan</span></button>
+</form>
+<aside class="rise h-fit space-y-4 rounded-3xl bg-ink p-6 text-white" style="--i:2">
+<h2 class="font-display text-xl font-bold">Sebelum mengajukan</h2>
+{% for ic, t in [('calendar-x-2','Jadwal yang bentrok dengan peminjaman disetujui akan ditolak otomatis.'),('hourglass','Status awal pengajuan adalah Menunggu sampai admin meninjau.'),('history','Pantau hasilnya di halaman Peminjaman saya.')] %}
+<p class="flex gap-3 text-white/80"><i data-lucide="{{ ic }}" class="mt-0.5 size-5 shrink-0 text-sun"></i>{{ t }}</p>{% endfor %}</aside>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const s=document.querySelector('[name=start_time]'),e=document.querySelector('[name=end_time]'),p=document.querySelector('[name=purpose]');
+const fmt=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+$('[data-dur]').forEach(b=>b.onclick=()=>{if(!s.value){s.focus();return}e.value=fmt(new Date(new Date(s.value).getTime()+b.dataset.dur*6e4))});
+p.oninput=()=>byId('cnt').textContent=p.value.length+'/200';
+</script>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import head, search, empty %}
+{% block title %}Audit log · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Audit log','100 aktivitas terakhir di aplikasi.','scroll-text') }}
+<div class="rise mb-5" style="--i:1">{{ search('Cari aksi, detail, atau IP') }}</div>
+<div class="space-y-2">
+{% for l in rows %}
+{% set t = 'bg-stop-100 text-stop-800' if ('FAILED' in l.action or 'REJECTED' in l.action) else ('bg-go-100 text-go-800' if ('APPROVED' in l.action or l.action == 'LOGIN') else 'bg-ultra-50 text-ultra') %}
+<div data-item class="rise flex flex-col gap-2 rounded-xl border border-line bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-4" style="--i:{{ [loop.index, 9]|min }}">
+<span class="w-fit rounded-md px-2.5 py-1 text-sm font-bold sm:w-44 sm:shrink-0 {{ t }}">{{ l.action }}</span>
+<p class="min-w-0 flex-1 break-words">{{ l.detail }}</p>
+<p class="text-sm tabular-nums text-mute">user {{ l.user_id or '-' }} · {{ l.ip }} · {{ l.created_at }}</p></div>{% endfor %}</div>
+<div id="none" class="{{ 'hidden' if rows }}">{{ empty('scroll-text','Tidak ada log yang cocok','Coba kata kunci lain.') }}</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Masuk · PinjamKampus{% endblock %}
+{% block body %}
+<div class="grid min-h-screen lg:grid-cols-[1.2fr_1fr]">
+<section class="dz hidden flex-col overflow-hidden bg-ink p-10 text-white lg:flex xl:p-14">
+<div class="flex items-center gap-3 font-display text-xl font-extrabold"><span class="grid size-10 place-items-center rounded-xl bg-sun text-ink"><i data-lucide="calendar-check-2" class="size-6"></i></span>PinjamKampus</div>
+<h2 class="mt-12 max-w-lg font-display text-5xl font-extrabold leading-[1.05] xl:text-6xl">Ruang kosong, jadwal jelas, tanpa antre di loket.</h2>
+<div class="mt-auto grid grid-cols-[2.6rem_repeat(5,1fr)] grid-rows-[auto_repeat(4,4.2rem)] gap-1.5 pt-10 text-sm" aria-hidden="true">
+<span></span>{% for d in ['Sen','Sel','Rab','Kam','Jum'] %}<span class="pb-1 text-center font-semibold text-white/60">{{ d }}</span>{% endfor %}
+{% for h in ['08.00','10.00','12.00','14.00'] %}<span class="pt-1 text-xs text-white/50" style="grid-column:1;grid-row:{{ loop.index + 1 }}">{{ h }}</span>{% endfor %}
+<div class="slot rounded-lg bg-ultra p-2 font-semibold" style="grid-column:2;grid-row:2/4;--i:0">Ruang Rapat A</div>
+<div class="slot rounded-lg bg-white p-2 font-semibold text-ink" style="grid-column:4;grid-row:2;--i:1">Lab Komputer 1</div>
+<div class="slot rounded-lg bg-ink-700 p-2 font-semibold" style="grid-column:3;grid-row:3/5;--i:2">Proyektor Epson</div>
+<div class="slot live relative rounded-lg p-2 font-semibold" style="grid-column:5;grid-row:2/4;--i:3">
+<span class="a absolute inset-2 flex flex-col"><span>Kamera Canon</span><span class="mt-auto flex items-center gap-1 text-xs"><i data-lucide="clock-3" class="size-3.5"></i>Menunggu</span></span>
+<span class="b absolute inset-2 flex flex-col"><span>Kamera Canon</span><span class="mt-auto flex items-center gap-1 text-xs"><i data-lucide="check-circle-2" class="size-3.5"></i>Disetujui</span></span></div>
+<div class="slot rounded-lg bg-sun-100 p-2 font-semibold text-sun-800" style="grid-column:6;grid-row:3/5;--i:4">Lab Komputer 1</div>
+</div>
+</section>
+<section class="flex items-center justify-center p-6 sm:p-12">
+<div class="rise w-full max-w-sm">
+<div class="mb-8 flex items-center gap-3 font-display text-xl font-extrabold lg:hidden"><span class="grid size-10 place-items-center rounded-xl bg-ink text-sun"><i data-lucide="calendar-check-2" class="size-6"></i></span>PinjamKampus</div>
+<h1 class="font-display text-4xl font-extrabold">Masuk</h1>
+<p class="mt-2 text-mute">Gunakan akun kampusmu untuk melihat jadwal dan mengajukan peminjaman.</p>
+<form method="post" data-load class="mt-8 space-y-4">
+<label class="block"><span class="mb-1 block text-sm font-semibold">Username</span>
+<span class="relative block"><i data-lucide="user" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-mute"></i>
+<input name="username" required autocomplete="username" class="w-full rounded-xl border border-line bg-white py-3 pl-11 pr-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></span></label>
+<label class="block"><span class="mb-1 block text-sm font-semibold">Password</span>
+<span class="relative block"><i data-lucide="lock" class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-mute"></i>
+<input id="pw" name="password" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-line bg-white py-3 pl-11 pr-12 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15">
+<button type="button" id="eye" aria-label="Tampilkan password" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-mute transition hover:bg-paper"><i data-lucide="eye" class="size-5"></i></button></span></label>
+<button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-xl bg-ultra px-5 py-3.5 font-bold text-white shadow-[0_4px_0_#1B2FA8] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none disabled:cursor-wait">
+<span data-label>Masuk</span><i data-lucide="log-in" class="size-5 transition group-hover:translate-x-1"></i></button>
+</form></div></section></div>
+{% endblock %}
+{% block scripts %}<script>
+byId('eye').onclick=()=>{const p=byId('pw'),s=p.type==='password';p.type=s?'text':'password';byId('eye').innerHTML='<i data-lucide="'+(s?'eye-off':'eye')+'" class="size-5"></i>';lucide.createIcons()}
+</script>{% endblock %}

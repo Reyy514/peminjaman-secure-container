@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import head, chips, search, empty %}
+{% block title %}Ruangan & alat · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Ruangan & alat','Pilih yang kamu butuhkan, lalu ajukan jadwalnya.','door-open') }}
+<div class="rise mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" style="--i:1">
+{{ chips([('all','Semua'),('ruangan','Ruangan'),('alat','Alat')]) }}{{ search('Cari nama atau keterangan') }}</div>
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+{% for r in rows %}
+<article data-item data-cat="{{ r.type }}" class="rise group flex flex-col rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-1 hover:border-ultra" style="--i:{{ [loop.index + 1, 9]|min }}">
+<div class="flex items-center justify-between">
+<span class="grid size-12 place-items-center rounded-xl transition group-hover:scale-110 {{ 'bg-ultra-50 text-ultra' if r.type == 'ruangan' else 'bg-sun-100 text-sun-800' }}"><i data-lucide="{{ 'door-open' if r.type == 'ruangan' else 'projector' }}" class="size-6"></i></span>
+<span class="rounded-md bg-paper px-2.5 py-1 text-sm font-semibold text-mute">{{ r.type|capitalize }}</span></div>
+<h3 class="mt-4 font-display text-xl font-bold">{{ r.name }}</h3>
+<p class="mt-1 flex-1 text-mute">{{ r.description or 'Belum ada keterangan.' }}</p>
+<a href="/bookings/new?resource={{ r.id }}" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 font-bold text-white transition hover:bg-ultra"><i data-lucide="calendar-plus" class="size-4"></i>Ajukan</a>
+</article>{% endfor %}</div>
+<div id="none" class="{{ 'hidden' if rows }}">{{ empty('search-x','Tidak ada yang cocok','Coba kata kunci lain atau pilih kategori Semua.') }}</div>
+{% endblock %}

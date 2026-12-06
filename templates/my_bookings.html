@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_macros.html" import head, chips, plate, empty %}
+{% block title %}Peminjaman saya · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Peminjaman saya','Riwayat dan status semua pengajuanmu.','history') }}
+{% if rows %}
+<div class="rise mb-5" style="--i:1">{{ chips([('all','Semua'),('pending','Menunggu'),('approved','Disetujui'),('rejected','Ditolak')]) }}</div>
+<div class="space-y-3">
+{% for b in rows %}
+<article data-item data-cat="{{ b.status }}" class="rise flex flex-col gap-3 rounded-2xl border border-line border-l-[6px] bg-white p-5 sm:flex-row sm:items-center {{ {'pending':'border-l-sun','approved':'border-l-go','rejected':'border-l-stop'}[b.status] }}" style="--i:{{ [loop.index + 1, 9]|min }}">
+<div class="min-w-0 flex-1"><h3 class="font-display text-lg font-bold">{{ b.name }}</h3>
+<p class="mt-1 flex flex-wrap items-center gap-x-2 text-mute"><i data-lucide="clock" class="size-4"></i><span data-dt="{{ b.start_time }}">{{ b.start_time.replace('T',' ') }}</span><i data-lucide="arrow-right" class="size-4"></i><span data-dt="{{ b.end_time }}">{{ b.end_time.replace('T',' ') }}</span></p>
+<p class="mt-1">{{ b.purpose }}</p></div>{{ plate(b.status) }}</article>{% endfor %}
+</div>
+<div id="none" class="hidden">{{ empty('inbox','Tidak ada pengajuan di status ini','Pilih status lain untuk melihat yang lainnya.') }}</div>
+{% else %}
+{{ empty('calendar-plus','Belum ada pengajuan','Pilih ruangan atau alat, lalu ajukan jadwal pertamamu.') }}
+<div class="mt-4 text-center"><a href="/bookings/new" class="inline-flex items-center gap-2 rounded-xl bg-ultra px-5 py-3 font-bold text-white transition hover:-translate-y-0.5"><i data-lucide="plus" class="size-5"></i>Ajukan peminjaman</a></div>
+{% endif %}
+{% endblock %}

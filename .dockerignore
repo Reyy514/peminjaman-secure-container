@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.git/
+.gitignore
+*.md
+docs/
+v1-baseline/
+security_tests.py
+Dockerfile
+.dockerignore

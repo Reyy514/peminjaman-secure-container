@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import head, chips, plate, empty %}
+{% block title %}Kelola pengajuan · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Kelola pengajuan','Tinjau pengajuan masuk, lalu setujui atau tolak.','inbox') }}
+{% if rows %}
+<div class="rise mb-5" style="--i:1">{{ chips([('all','Semua'),('pending','Menunggu'),('approved','Disetujui'),('rejected','Ditolak')]) }}</div>
+<div class="space-y-3">
+{% for b in rows %}
+<article data-item data-cat="{{ b.status }}" class="rise flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 lg:flex-row lg:items-center" style="--i:{{ [loop.index + 1, 9]|min }}">
+<span class="grid size-11 shrink-0 place-items-center rounded-full bg-ultra-100 font-bold text-ultra">{{ b.username[:1]|upper }}</span>
+<div class="min-w-0 flex-1"><p class="font-display text-lg font-bold">{{ b.name }} <span class="font-sans text-base font-normal text-mute">oleh {{ b.username }}</span></p>
+<p class="mt-1 flex flex-wrap items-center gap-x-2 text-mute"><i data-lucide="clock" class="size-4"></i><span data-dt="{{ b.start_time }}">{{ b.start_time.replace('T',' ') }}</span><i data-lucide="arrow-right" class="size-4"></i><span data-dt="{{ b.end_time }}">{{ b.end_time.replace('T',' ') }}</span></p>
+<p class="mt-1">{{ b.purpose }}</p></div>
+<div class="flex flex-wrap items-center gap-2">{{ plate(b.status) }}
+{% if b.status == 'pending' %}
+<form method="post" action="/admin/bookings/{{ b.id }}/approve"><button class="inline-flex items-center gap-1.5 rounded-xl bg-go px-4 py-2 font-bold text-white transition hover:brightness-110 active:scale-95"><i data-lucide="check" class="size-4"></i>Setujui</button></form>
+<form method="post" action="/admin/bookings/{{ b.id }}/reject" data-confirm="Tolak pengajuan {{ b.username }}?"><button class="inline-flex items-center gap-1.5 rounded-xl border-2 border-stop px-4 py-2 font-bold text-stop transition hover:bg-stop-100 active:scale-95"><i data-lucide="x" class="size-4"></i>Tolak</button></form>
+{% endif %}</div></article>{% endfor %}</div>
+<div id="none" class="hidden">{{ empty('inbox','Tidak ada pengajuan di status ini','Pilih status lain.') }}</div>
+{% else %}{{ empty('inbox','Belum ada pengajuan masuk','Pengajuan dari pengguna akan muncul di sini.') }}{% endif %}
+{% endblock %}

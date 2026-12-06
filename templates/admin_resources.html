@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "_macros.html" import head %}
+{% block title %}Kelola aset · PinjamKampus{% endblock %}
+{% block content %}
+{{ head('Kelola aset','Tambahkan ruangan atau alat yang bisa dipinjam.','boxes') }}
+<div class="grid items-start gap-6 lg:grid-cols-[20rem_1fr]">
+<form method="post" data-load class="rise space-y-4 rounded-3xl border border-line bg-white p-6" style="--i:1"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<h2 class="font-display text-xl font-bold">Aset baru</h2>
+<label class="block"><span class="mb-1 block font-semibold">Nama</span><input name="name" required class="w-full rounded-xl border border-line px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></label>
+<div class="grid grid-cols-2 gap-2">
+{% for v, l, ic in [('ruangan','Ruangan','door-open'),('alat','Alat','projector')] %}
+<label class="cursor-pointer"><input type="radio" name="type" value="{{ v }}" class="peer sr-only" {{ 'checked' if loop.first }}>
+<span class="flex items-center justify-center gap-2 rounded-xl border border-line px-3 py-3 font-semibold transition peer-checked:border-ultra peer-checked:bg-ultra-50 peer-checked:text-ultra peer-focus-visible:ring-4 peer-focus-visible:ring-ultra/20"><i data-lucide="{{ ic }}" class="size-5"></i>{{ l }}</span></label>{% endfor %}</div>
+<label class="block"><span class="mb-1 block font-semibold">Keterangan</span><input name="description" class="w-full rounded-xl border border-line px-3 py-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></label>
+<button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 font-bold text-white transition hover:bg-ultra"><i data-lucide="plus" class="size-5"></i><span data-label>Tambah aset</span></button></form>
+<div class="space-y-3">
+{% for r in rows %}
+<div class="rise flex items-center gap-4 rounded-2xl border border-line bg-white p-4" style="--i:{{ [loop.index + 1, 9]|min }}">
+<span class="grid size-11 shrink-0 place-items-center rounded-xl {{ 'bg-ultra-50 text-ultra' if r.type == 'ruangan' else 'bg-sun-100 text-sun-800' }}"><i data-lucide="{{ 'door-open' if r.type == 'ruangan' else 'projector' }}" class="size-5"></i></span>
+<div class="min-w-0 flex-1"><p class="font-bold">{{ r.name }}</p><p class="truncate text-mute">{{ r.description or '-' }}</p></div>
+<span class="rounded-md bg-paper px-2.5 py-1 text-sm font-semibold text-mute">#{{ r.id }}</span>
+<form method="post" action="/admin/resources/{{ r.id }}/delete" data-confirm="Hapus {{ r.name }}?" data-yes="Ya, hapus" data-note="Aset tidak lagi muncul di daftar. Riwayat peminjaman tetap tersimpan."><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button aria-label="Hapus {{ r.name }}" class="rounded-lg p-2 text-stop transition hover:bg-stop-100 active:scale-95"><i data-lucide="trash-2" class="size-5"></i></button></form></div>{% endfor %}</div></div>
+{% endblock %}

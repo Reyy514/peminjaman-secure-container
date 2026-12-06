@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · PinjamKampus{% endblock %}
+{% block body %}
+<div class="grid min-h-screen place-items-center p-6"><div class="rise max-w-md text-center">
+<span class="mx-auto grid size-16 place-items-center rounded-2xl bg-stop-100 text-stop"><i data-lucide="shield-x" class="size-8"></i></span>
+<p class="mt-6 font-display text-7xl font-extrabold">{{ code }}</p>
+<h1 class="mt-2 font-display text-3xl font-extrabold">{{ title }}</h1>
+<p class="mt-2 text-mute">{{ msg }}</p>
+<a href="/dashboard" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 font-bold text-white transition hover:bg-ultra"><i data-lucide="arrow-left" class="size-5"></i>Kembali ke dashboard</a>
+</div></div>
+{% endblock %}

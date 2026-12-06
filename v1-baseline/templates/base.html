@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}PinjamKampus{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['"Bricolage Grotesque"','sans-serif'],sans:['"Hanken Grotesk"','system-ui','sans-serif']},colors:{ink:{DEFAULT:'#0F1B3D',800:'#17275A',700:'#22377A'},ultra:{DEFAULT:'#2540D9',50:'#EEF1FE',100:'#DCE3FD',700:'#1B2FA8'},sun:{DEFAULT:'#FFC83D',100:'#FFF1C7',800:'#7A5600'},go:{DEFAULT:'#1F9D6B',100:'#DDF5EA',800:'#116140'},stop:{DEFAULT:'#D64545',100:'#FBE3E3',800:'#8F2727'},paper:'#EEF1F7',line:'#DAE0EE',mute:'#5B6786'}}}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slotIn{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
+@keyframes liveBg{0%,45%{background:#FFC83D;color:#0F1B3D}55%,95%{background:#1F9D6B;color:#fff}100%{background:#FFC83D;color:#0F1B3D}}
+@keyframes showA{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes showB{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+dialog[open]{animation:pop .25s ease both}
+:focus-visible{outline:3px solid #2540D9;outline-offset:2px}
+.dz :focus-visible{outline-color:#FFC83D}
+.slot{transform-origin:left;animation:slotIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--i)*.15s)}
+.slot.live{animation:slotIn .7s cubic-bezier(.2,.8,.2,1) both,liveBg 7s 2.4s infinite;animation-delay:calc(.4s + var(--i)*.15s),2.4s}
+.slot .a{animation:showA 7s 2.4s infinite}.slot .b{animation:showB 7s 2.4s infinite;opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+{% block body %}
+{% from "_macros.html" import nav with context %}
+<header class="sticky top-0 z-30 flex h-14 items-center justify-between bg-ink px-4 text-white lg:hidden">
+<button id="menuBtn" aria-label="Buka menu" class="-ml-2 rounded-lg p-2 hover:bg-white/10"><i data-lucide="menu"></i></button>
+<span class="font-display text-lg font-extrabold">PinjamKampus</span>
+<span class="grid size-8 place-items-center rounded-full bg-sun font-bold text-ink">{{ session.username[:1]|upper }}</span>
+</header>
+<div id="scrim" class="pointer-events-none fixed inset-0 z-40 bg-ink/60 opacity-0 transition-opacity lg:hidden"></div>
+<aside id="side" class="dz fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col bg-ink p-4 text-white transition-transform duration-300 lg:translate-x-0">
+<div class="mb-6 flex items-center gap-3 px-2 pt-2 font-display text-xl font-extrabold">
+<span class="grid size-10 place-items-center rounded-xl bg-sun text-ink"><i data-lucide="calendar-check-2" class="size-6"></i></span>PinjamKampus</div>
+<nav class="flex flex-1 flex-col gap-1">
+{{ nav('/dashboard','layout-dashboard','Dashboard') }}
+{{ nav('/resources','door-open','Ruangan & alat') }}
+{{ nav('/bookings/new','calendar-plus','Ajukan peminjaman') }}
+{{ nav('/my-bookings','history','Peminjaman saya') }}
+{% if session.role == 'admin' %}
+<p class="mb-1 mt-5 px-3 text-sm font-semibold text-white/50">Khusus admin</p>
+{{ nav('/admin/bookings','inbox','Kelola pengajuan') }}
+{{ nav('/admin/resources','boxes','Kelola aset') }}
+{{ nav('/admin/logs','scroll-text','Audit log') }}
+{% endif %}
+</nav>
+<div class="flex items-center gap-3 rounded-2xl bg-white/10 p-3">
+<span class="grid size-10 place-items-center rounded-full bg-sun font-bold text-ink">{{ session.username[:1]|upper }}</span>
+<div class="min-w-0 flex-1 leading-tight"><p class="truncate font-bold">{{ session.username }}</p><p class="text-sm text-white/60">{{ session.role }}</p></div>
+<a href="/logout" aria-label="Keluar" class="rounded-lg p-2 transition hover:bg-white/15"><i data-lucide="log-out" class="size-5"></i></a></div>
+</aside>
+<main class="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-10 lg:ml-64 lg:max-w-none lg:px-12 xl:px-16"><div class="mx-auto max-w-5xl">
+{% block content %}{% endblock %}
+</div></main>
+{% endblock %}
+
+<div id="toasts" class="fixed inset-x-4 top-4 z-[70] flex flex-col gap-2 sm:left-auto sm:w-96">
+{% for c, m in get_flashed_messages(with_categories=true) %}
+<div role="status" class="toast flex items-start gap-3 rounded-xl border-l-4 bg-white p-4 shadow-xl {{ 'border-go' if c == 'ok' else 'border-stop' }}" style="animation:toastIn .45s cubic-bezier(.2,.8,.2,1) both">
+<i data-lucide="{{ 'check-circle-2' if c == 'ok' else 'alert-triangle' }}" class="size-5 shrink-0 {{ 'text-go' if c == 'ok' else 'text-stop' }}"></i><p class="font-semibold">{{ m }}</p></div>
+{% endfor %}</div>
+
+<dialog id="dlg" class="m-auto w-[min(92vw,24rem)] rounded-2xl p-6 shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm">
+<h3 id="dlgT" class="font-display text-xl font-extrabold"></h3>
+<p class="mt-1 text-mute">Keputusan ini langsung terlihat oleh pemohon.</p>
+<div class="mt-6 flex justify-end gap-2"><button id="dlgNo" class="rounded-xl px-4 py-2.5 font-semibold hover:bg-paper">Batal</button>
+<button id="dlgYes" class="rounded-xl bg-stop px-4 py-2.5 font-bold text-white transition hover:brightness-110">Ya, tolak</button></div></dialog>
+
+<script>
+lucide.createIcons();
+const $=(s)=>[...document.querySelectorAll(s)],byId=(i)=>document.getElementById(i);
+$('[data-dt]').forEach(e=>{const d=new Date(e.dataset.dt);if(!isNaN(d))e.textContent=d.toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})});
+$('[data-count]').forEach(e=>{const t=+e.dataset.count;let s=null;const f=ts=>{s??=ts;const p=Math.min((ts-s)/900,1);e.textContent=Math.round(t*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const side=byId('side'),scrim=byId('scrim');
+function drawer(open){side?.classList.toggle('-translate-x-full',!open);scrim.classList.toggle('opacity-0',!open);scrim.classList.toggle('pointer-events-none',!open)}
+byId('menuBtn')?.addEventListener('click',()=>drawer(true));scrim.addEventListener('click',()=>drawer(false));
+setTimeout(()=>$('.toast').forEach(t=>{t.style.transition='opacity .4s,transform .4s';t.style.opacity=0;t.style.transform='translateY(-10px)'}),4800);
+let cat='all';const items=$('[data-item]'),q=document.querySelector('[data-search]'),none=byId('none');
+function apply(){const t=(q?.value||'').toLowerCase();let n=0;items.forEach(i=>{const ok=(cat==='all'||i.dataset.cat===cat)&&i.textContent.toLowerCase().includes(t);i.classList.toggle('hidden',!ok);n+=ok});none?.classList.toggle('hidden',n>0)}
+$('[data-chip]').forEach(b=>b.onclick=()=>{cat=b.dataset.chip;$('[data-chip]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+q?.addEventListener('input',apply);
+const dlg=byId('dlg');let pending=null;
+$('form[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();pending=f;byId('dlgT').textContent=f.dataset.confirm;dlg.showModal()}));
+byId('dlgNo').onclick=()=>dlg.close();byId('dlgYes').onclick=()=>{dlg.close();pending.submit()};
+$('form[data-load]').forEach(f=>f.addEventListener('submit',()=>setTimeout(()=>{const b=f.querySelector('[type=submit]');b.disabled=true;b.classList.add('opacity-70');b.querySelector('[data-label]').textContent='Memproses…'},0)));
+</script>
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,33 @@
+{% macro nav(href, icon, label) %}
+{% set on = request.path == href %}
+<a href="{{ href }}" class="relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition {{ 'bg-white text-ink' if on else 'text-white/75 hover:bg-white/10 hover:text-white' }}">
+<i data-lucide="{{ icon }}" class="size-5 {{ 'text-ultra' if on }}"></i>{{ label }}{% if on %}<span class="ml-auto size-2 rounded-full bg-sun"></span>{% endif %}</a>
+{% endmacro %}
+
+{% macro head(title, sub, icon) %}
+<div class="rise mb-6 flex items-start gap-4">
+<span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-ultra text-white"><i data-lucide="{{ icon }}" class="size-6"></i></span>
+<div><h1 class="font-display text-3xl font-extrabold leading-tight sm:text-4xl">{{ title }}</h1><p class="mt-1 max-w-prose text-mute">{{ sub }}</p></div></div>
+{% endmacro %}
+
+{% macro chips(items) %}
+<div class="flex flex-wrap gap-2">{% for v, l in items %}
+<button type="button" data-chip="{{ v }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" class="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-mute transition hover:border-ultra aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{{ l }}</button>{% endfor %}</div>
+{% endmacro %}
+
+{% macro plate(s) %}
+{% set c = {'pending':'bg-sun-100 text-sun-800','approved':'bg-go-100 text-go-800','rejected':'bg-stop-100 text-stop-800'} %}
+{% set ic = {'pending':'clock-3','approved':'check-circle-2','rejected':'x-circle'} %}
+{% set lb = {'pending':'Menunggu','approved':'Disetujui','rejected':'Ditolak'} %}
+<span class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-bold {{ c[s] }}"><i data-lucide="{{ ic[s] }}" class="size-4"></i>{{ lb[s] }}</span>
+{% endmacro %}
+
+{% macro search(ph) %}
+<label class="relative block sm:w-72"><i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mute"></i>
+<input data-search placeholder="{{ ph }}" class="w-full rounded-xl border border-line bg-white py-2.5 pl-10 pr-3 outline-none transition focus:border-ultra focus:ring-4 focus:ring-ultra/15"></label>
+{% endmacro %}
+
+{% macro empty(icon, title, text) %}
+<div class="rounded-2xl border-2 border-dashed border-line bg-white/60 p-10 text-center"><i data-lucide="{{ icon }}" class="mx-auto size-10 text-ultra"></i>
+<p class="mt-3 font-display text-xl font-bold">{{ title }}</p><p class="mt-1 text-mute">{{ text }}</p></div>
+{% endmacro %}
